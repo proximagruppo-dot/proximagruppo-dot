@@ -21,17 +21,6 @@ if (isAdmin) {
       </Suspense>
     </StrictMode>,
   )
-} else if (import.meta.env.VITE_COMING_SOON === '1') {
-  // The deployed build (byproxima.com) shows only a placeholder for now; the
-  // flag is a build-time constant, so the full site is not even loaded there.
-  void import('./ComingSoon.tsx').then(({ default: ComingSoon }) => {
-    document.body.style.margin = '0'
-    root.render(
-      <StrictMode>
-        <ComingSoon />
-      </StrictMode>,
-    )
-  })
 } else {
   // Only the public site pulls in the public site's global stylesheet.
   void Promise.all([import('./styles/theme.css'), import('./App.tsx')]).then(([, { default: App }]) => {
