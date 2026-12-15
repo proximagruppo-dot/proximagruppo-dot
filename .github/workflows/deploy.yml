@@ -24,7 +24,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # Ask Pages where the site is served: "" once the custom domain
+      # (byproxima.com, see public/CNAME) is set, "/<repo-name>" before that.
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm run build -- --base=${{ steps.pages.outputs.base_path }}/
+        env:
+          # byproxima.com shows only the "coming soon" page for now (src/main.tsx).
+          VITE_COMING_SOON: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

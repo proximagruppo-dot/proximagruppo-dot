@@ -1,0 +1,54 @@
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: 'Sora', system-ui, sans-serif;
+  text-align: center;
+}
+
+.word {
+  margin: 0;
+  font-size: clamp(3rem, 14vw, 11rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  /* the tracking adds space after the last letter; pull it back so it centres */
+  margin-right: -0.08em;
+  line-height: 1;
+  animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.tag {
+  margin: 0;
+  font-size: clamp(0.85rem, 2vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  margin-right: -0.45em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+  animation: rise 1.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .tag {
+    animation: none;
+  }
+}
